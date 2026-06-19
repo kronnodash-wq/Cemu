@@ -25,23 +25,23 @@ fun GeneralSettingsScreen(
     val guiSettings by viewModel.guiSettings.collectAsState()
 
     ScreenContent(
-        appBarText = tr("General settings"),
+        appBarText = tr("Ajustes generales"),
         navigateBack = navigateBack,
     ) {
         Button(
-            label = tr("Add game path"),
-            description = tr("Add the root directory of your game(s). It will scan all directories in it for games"),
+            label = tr("Agregar ruta de juegos"),
+            description = tr("Agrega el directorio raíz de tus juegos. Explorará todos los subdirectorios en busca de juegos"),
             onClick = dropUnlessResumed { goToGamePathsSettings() },
         )
         SingleSelection(
-            label = tr("Language"),
+            label = tr("Idioma"),
             choice = guiSettings.language,
             onChoiceChanged = { viewModel.setLanguage(language = it, context) },
             choiceToString = { viewModel.languageToDisplayNameMap[it] ?: it },
             choices = viewModel.languages,
         )
         SingleSelection(
-            label = tr("Console language"),
+            label = tr("Idioma de la consola"),
             initialChoice = NativeSettings::getConsoleLanguage,
             onChoiceChanged = NativeSettings::setConsoleLanguage,
             choiceToString = { consoleLanguageToString(it) },
@@ -62,7 +62,7 @@ fun GeneralSettingsScreen(
         )
 
         SingleSelection(
-            label = tr("GamePad position"),
+            label = tr("Posición del GamePad"),
             choice = emulationSettings.gamePadPosition,
             onChoiceChanged = { viewModel.setGamePadPosition(it) },
             choiceToString = { gamePadPositionToString(it) },
@@ -72,24 +72,24 @@ fun GeneralSettingsScreen(
 }
 
 private fun gamePadPositionToString(position: GamePadPosition) = when (position) {
-    GamePadPosition.ABOVE -> tr("Above")
-    GamePadPosition.BELOW -> tr("Below")
-    GamePadPosition.LEFT -> tr("Left")
-    GamePadPosition.RIGHT -> tr("Right")
+    GamePadPosition.ABOVE -> tr("Arriba")
+    GamePadPosition.BELOW -> tr("Abajo")
+    GamePadPosition.LEFT  -> tr("Izquierda")
+    GamePadPosition.RIGHT -> tr("Derecha")
 }
 
 private fun consoleLanguageToString(channels: Int): String = when (channels) {
-    NativeSettings.ConsoleLanguage.JAPANESE -> tr("Japanese")
-    NativeSettings.ConsoleLanguage.ENGLISH -> tr("English")
-    NativeSettings.ConsoleLanguage.FRENCH -> tr("French")
-    NativeSettings.ConsoleLanguage.GERMAN -> tr("German")
-    NativeSettings.ConsoleLanguage.ITALIAN -> tr("Italian")
-    NativeSettings.ConsoleLanguage.SPANISH -> tr("Spanish")
-    NativeSettings.ConsoleLanguage.CHINESE -> tr("Chinese")
-    NativeSettings.ConsoleLanguage.KOREAN -> tr("Korean")
-    NativeSettings.ConsoleLanguage.DUTCH -> tr("Dutch")
-    NativeSettings.ConsoleLanguage.PORTUGUESE -> tr("Portuguese")
-    NativeSettings.ConsoleLanguage.RUSSIAN -> tr("Russian")
-    NativeSettings.ConsoleLanguage.TAIWANESE -> tr("Taiwanese")
-    else -> throw IllegalArgumentException("Invalid console language: $channels")
+    NativeSettings.ConsoleLanguage.JAPANESE   -> tr("Japonés")
+    NativeSettings.ConsoleLanguage.ENGLISH    -> tr("Inglés")
+    NativeSettings.ConsoleLanguage.FRENCH     -> tr("Francés")
+    NativeSettings.ConsoleLanguage.GERMAN     -> tr("Alemán")
+    NativeSettings.ConsoleLanguage.ITALIAN    -> tr("Italiano")
+    NativeSettings.ConsoleLanguage.SPANISH    -> tr("Español")
+    NativeSettings.ConsoleLanguage.CHINESE    -> tr("Chino")
+    NativeSettings.ConsoleLanguage.KOREAN     -> tr("Coreano")
+    NativeSettings.ConsoleLanguage.DUTCH      -> tr("Holandés")
+    NativeSettings.ConsoleLanguage.PORTUGUESE -> tr("Portugués")
+    NativeSettings.ConsoleLanguage.RUSSIAN    -> tr("Ruso")
+    NativeSettings.ConsoleLanguage.TAIWANESE  -> tr("Taiwanés")
+    else -> throw IllegalArgumentException("Idioma de consola inválido: $channels")
 }

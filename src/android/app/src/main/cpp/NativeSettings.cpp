@@ -421,6 +421,61 @@ Java_info_cemu_cemu_nativeinterface_NativeSettings_hasCustomNetworkConfiguration
 	return NetworkConfig::XMLExists();
 }
 
+// ── Render resolution ──────────────────────────────────────────────────────
+extern "C" [[maybe_unused]] JNIEXPORT jint JNICALL
+Java_info_cemu_cemu_nativeinterface_NativeSettings_getRenderResolution([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz)
+{
+	return GetConfig().render_resolution.GetValue();
+}
+
+extern "C" [[maybe_unused]] JNIEXPORT void JNICALL
+Java_info_cemu_cemu_nativeinterface_NativeSettings_setRenderResolution([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz, jint resolution)
+{
+	GetConfig().render_resolution = resolution;
+}
+
+// ── Shadow quality ─────────────────────────────────────────────────────────
+extern "C" [[maybe_unused]] JNIEXPORT jint JNICALL
+Java_info_cemu_cemu_nativeinterface_NativeSettings_getShadowQuality([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz)
+{
+	return GetConfig().shadow_quality.GetValue();
+}
+
+extern "C" [[maybe_unused]] JNIEXPORT void JNICALL
+Java_info_cemu_cemu_nativeinterface_NativeSettings_setShadowQuality([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz, jint quality)
+{
+	GetConfig().shadow_quality = quality;
+}
+
+// ── Draw distance ──────────────────────────────────────────────────────────
+extern "C" [[maybe_unused]] JNIEXPORT jint JNICALL
+Java_info_cemu_cemu_nativeinterface_NativeSettings_getDrawDistancePercentage([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz)
+{
+	return GetConfig().draw_distance_percentage.GetValue();
+}
+
+extern "C" [[maybe_unused]] JNIEXPORT void JNICALL
+Java_info_cemu_cemu_nativeinterface_NativeSettings_setDrawDistancePercentage([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz, jint percentage)
+{
+	sint32 clamped = percentage;
+	if (clamped < 20) clamped = 20;
+	if (clamped > 100) clamped = 100;
+	GetConfig().draw_distance_percentage = clamped;
+}
+
+// ── Graphics API ───────────────────────────────────────────────────────────
+extern "C" [[maybe_unused]] JNIEXPORT jint JNICALL
+Java_info_cemu_cemu_nativeinterface_NativeSettings_getGraphicsAPI([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz)
+{
+	return static_cast<jint>(GetConfig().graphic_api.GetValue());
+}
+
+extern "C" [[maybe_unused]] JNIEXPORT void JNICALL
+Java_info_cemu_cemu_nativeinterface_NativeSettings_setGraphicsAPI([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz, jint api)
+{
+	GetConfig().graphic_api = static_cast<GraphicAPI>(api);
+}
+
 extern "C" [[maybe_unused]] JNIEXPORT void JNICALL
 Java_info_cemu_cemu_nativeinterface_NativeSettings_saveSettings([[maybe_unused]] JNIEnv* env, [[maybe_unused]] jclass clazz)
 {

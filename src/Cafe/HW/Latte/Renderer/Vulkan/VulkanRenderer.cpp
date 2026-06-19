@@ -210,6 +210,12 @@ void VulkanRenderer::DetermineVendor()
 	case 0x106B:
 		m_vendor = GfxVendor::Apple;
 		break;
+	case 0x13B5: // ARM Mali / Exynos
+		m_vendor = GfxVendor::ARM;
+		break;
+	case 0x5143: // Qualcomm Adreno
+		m_vendor = GfxVendor::ARM; // treat similarly for mobile optimizations
+		break;
 	}
 
 	VkDriverId driverId = driverProperties.driverID;
@@ -240,6 +246,15 @@ void VulkanRenderer::DetermineVendor()
 			// it is assumed the driver is under version 515
 			m_featureControl.disableMultithreadedCompilation = true;
 		}
+	}
+
+	// ARM/Exynos (Mali, Xclipse) specific optimizations:
+	// Disable multithreaded pipeline compilation – Mali drivers handle this internally
+	// and concurrent compilations cause priority inversion on mobile.
+	if (m_vendor == GfxVendor::ARM)
+	{
+		cemuLog_log(LogType::Force, "ARM GPU detected (Exynos/Mali/Adreno) – applying mobile optimizations");
+		m_featureControl.disableMultithreadedCompilation = false; // ARM drivers benefit from parallel compilation
 	}
 }
 

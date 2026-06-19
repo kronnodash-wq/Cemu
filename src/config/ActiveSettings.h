@@ -111,6 +111,9 @@ public:
 	[[nodiscard]] static bool RenderUpsideDownEnabled();
 	[[nodiscard]] static bool WaitForGX2DrawDoneEnabled();
 	[[nodiscard]] static GraphicAPI GetGraphicsAPI();
+	[[nodiscard]] static float GetRenderResolutionScale();
+	[[nodiscard]] static ShadowQuality GetShadowQuality();
+	[[nodiscard]] static sint32 GetDrawDistancePercentage();
 
 	// gamma
 	[[nodiscard]] static float GetTVGamma();

@@ -30,12 +30,12 @@ fun OverlaySettingsScreen(navigateBack: () -> Unit) {
     var overlayPosition by rememberSaveable { mutableIntStateOf(NativeSettings.getOverlayPosition()) }
     var notificationsPosition by rememberSaveable { mutableIntStateOf(NativeSettings.getNotificationsPosition()) }
     ScreenContent(
-        appBarText = tr("Overlay settings"),
+        appBarText = tr("Ajustes de superposición"),
         navigateBack = navigateBack,
     ) {
-        Header(tr("Overlay"))
+        Header(tr("Superposición"))
         SingleSelection(
-            label = tr("Position"),
+            label = tr("Posición"),
             choice = overlayPosition,
             choices = OverlayPositionChoices,
             choiceToString = { overlayScreenPositionToString(it) },
@@ -46,9 +46,9 @@ fun OverlaySettingsScreen(navigateBack: () -> Unit) {
         )
         if (overlayPosition != NativeSettings.OverlayScreenPosition.DISABLED)
             OverlaySettings()
-        Header(tr("Notifications"))
+        Header(tr("Notificaciones"))
         SingleSelection(
-            label = tr("Position"),
+            label = tr("Posición"),
             choice = notificationsPosition,
             choices = OverlayPositionChoices,
             choiceToString = { overlayScreenPositionToString(it) },
@@ -65,7 +65,7 @@ fun OverlaySettingsScreen(navigateBack: () -> Unit) {
 @Composable
 private fun OverlaySettings() {
     Slider(
-        label = tr("Scale"),
+        label = tr("Escala"),
         initialValue = NativeSettings::getOverlayTextScalePercentage,
         steps = OVERLAY_TEXT_SCALE_STEPS,
         valueFrom = NativeSettings.OVERLAY_TEXT_SCALE_MIN,
@@ -75,31 +75,31 @@ private fun OverlaySettings() {
     )
     Toggle(
         label = tr("FPS"),
-        description = tr("The number of frames per second. Average over last 5 seconds"),
+        description = tr("Número de fotogramas por segundo. Promedio de los últimos 5 segundos"),
         initialCheckedState = NativeSettings::isOverlayFPSEnabled,
         onCheckedChanged = NativeSettings::setOverlayFPSEnabled,
     )
     Toggle(
-        label = tr("Draw calls per frame"),
-        description = tr("The number of draw calls per frame. Average over last 5 seconds"),
+        label = tr("Llamadas de dibujo por fotograma"),
+        description = tr("Número de llamadas de dibujo por fotograma. Promedio de los últimos 5 segundos"),
         initialCheckedState = NativeSettings::isOverlayDrawCallsPerFrameEnabled,
         onCheckedChanged = NativeSettings::setOverlayDrawCallsPerFrameEnabled,
     )
     Toggle(
-        label = tr("CPU usage"),
-        description = tr("CPU usage of Cemu in percent"),
+        label = tr("Uso de CPU"),
+        description = tr("Uso de CPU de Cemu en porcentaje"),
         initialCheckedState = NativeSettings::isOverlayCPUUsageEnabled,
         onCheckedChanged = NativeSettings::setOverlayCPUUsageEnabled,
     )
     Toggle(
-        label = tr("RAM usage"),
-        description = tr("Cemu RAM usage in MB"),
+        label = tr("Uso de RAM"),
+        description = tr("Uso de RAM de Cemu en MB"),
         initialCheckedState = NativeSettings::isOverlayRAMUsageEnabled,
         onCheckedChanged = NativeSettings::setOverlayRAMUsageEnabled,
     )
     Toggle(
-        label = tr("Debug"),
-        description = tr("Displays internal debug information (Vulkan only)"),
+        label = tr("Depuración"),
+        description = tr("Muestra información de depuración interna (solo Vulkan)"),
         initialCheckedState = NativeSettings::isOverlayDebugEnabled,
         onCheckedChanged = NativeSettings::setOverlayDebugEnabled,
     )
@@ -108,7 +108,7 @@ private fun OverlaySettings() {
 @Composable
 private fun NotificationSettings() {
     Slider(
-        label = tr("Scale"),
+        label = tr("Escala"),
         initialValue = NativeSettings::getNotificationsTextScalePercentage,
         steps = OVERLAY_TEXT_SCALE_STEPS,
         valueFrom = NativeSettings.OVERLAY_TEXT_SCALE_MIN,
@@ -117,32 +117,32 @@ private fun NotificationSettings() {
         labelFormatter = { "$it%" }
     )
     Toggle(
-        label = tr("Controller profiles"),
-        description = tr("Displays the active controller profile when starting a game"),
+        label = tr("Perfiles de controlador"),
+        description = tr("Muestra el perfil de controlador activo al iniciar un juego"),
         initialCheckedState = NativeSettings::isNotificationControllerProfilesEnabled,
         onCheckedChanged = NativeSettings::setNotificationControllerProfilesEnabled,
     )
     Toggle(
-        label = tr("Shader compiler"),
-        description = tr("Shows a notification after shaders have been compiled"),
+        label = tr("Compilador de shaders"),
+        description = tr("Muestra una notificación cuando se compilan shaders"),
         initialCheckedState = NativeSettings::isNotificationShaderCompilerEnabled,
         onCheckedChanged = NativeSettings::setNotificationShaderCompilerEnabled,
     )
     Toggle(
-        label = tr("Friend list"),
-        description = tr("Shows friend list related data if online"),
+        label = tr("Lista de amigos"),
+        description = tr("Muestra datos relacionados con la lista de amigos si está en línea"),
         initialCheckedState = NativeSettings::isNotificationFriendListEnabled,
         onCheckedChanged = NativeSettings::setNotificationFriendListEnabled,
     )
 }
 
 private fun overlayScreenPositionToString(overlayScreenPosition: Int) = when (overlayScreenPosition) {
-    NativeSettings.OverlayScreenPosition.DISABLED -> tr("Disabled")
-    NativeSettings.OverlayScreenPosition.TOP_LEFT -> tr("Top left")
-    NativeSettings.OverlayScreenPosition.TOP_CENTER -> tr("Top center")
-    NativeSettings.OverlayScreenPosition.TOP_RIGHT -> tr("Top right")
-    NativeSettings.OverlayScreenPosition.BOTTOM_LEFT -> tr("Bottom left")
-    NativeSettings.OverlayScreenPosition.BOTTOM_CENTER -> tr("Bottom center")
-    NativeSettings.OverlayScreenPosition.BOTTOM_RIGHT -> tr("Bottom right")
-    else -> throw IllegalArgumentException("Invalid overlay position: $overlayScreenPosition")
+    NativeSettings.OverlayScreenPosition.DISABLED      -> tr("Desactivado")
+    NativeSettings.OverlayScreenPosition.TOP_LEFT      -> tr("Arriba a la izquierda")
+    NativeSettings.OverlayScreenPosition.TOP_CENTER    -> tr("Arriba al centro")
+    NativeSettings.OverlayScreenPosition.TOP_RIGHT     -> tr("Arriba a la derecha")
+    NativeSettings.OverlayScreenPosition.BOTTOM_LEFT   -> tr("Abajo a la izquierda")
+    NativeSettings.OverlayScreenPosition.BOTTOM_CENTER -> tr("Abajo al centro")
+    NativeSettings.OverlayScreenPosition.BOTTOM_RIGHT  -> tr("Abajo a la derecha")
+    else -> throw IllegalArgumentException("Posición de superposición inválida: $overlayScreenPosition")
 }

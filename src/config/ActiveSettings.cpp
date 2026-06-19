@@ -110,8 +110,35 @@ GraphicAPI ActiveSettings::GetGraphicsAPI()
 	// check if vulkan even available
 	if (api == kVulkan && !g_vulkan_available)
 		api = kOpenGL;
-	
+
 	return api;
+}
+
+float ActiveSettings::GetRenderResolutionScale()
+{
+	switch (static_cast<RenderResolution>(GetConfig().render_resolution.GetValue()))
+	{
+	case RenderResolution::R144p:  return 0.20f;
+	case RenderResolution::R240p:  return 0.33f;
+	case RenderResolution::R360p:  return 0.50f;
+	case RenderResolution::R480p:  return 0.67f;
+	case RenderResolution::R720p:  return 1.00f;
+	case RenderResolution::R1080p: return 1.50f;
+	default:                       return 1.00f;
+	}
+}
+
+ShadowQuality ActiveSettings::GetShadowQuality()
+{
+	return static_cast<ShadowQuality>(GetConfig().shadow_quality.GetValue());
+}
+
+sint32 ActiveSettings::GetDrawDistancePercentage()
+{
+	sint32 v = GetConfig().draw_distance_percentage.GetValue();
+	if (v < 20) v = 20;
+	if (v > 100) v = 100;
+	return v;
 }
 
 float ActiveSettings::GetTVGamma()

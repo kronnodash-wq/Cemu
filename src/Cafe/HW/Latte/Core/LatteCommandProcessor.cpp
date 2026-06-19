@@ -11,6 +11,8 @@
 #include "Cafe/HW/Latte/Core/LatteIndices.h"
 #include "Cafe/HW/Latte/Core/LatteBufferCache.h"
 #include "Cafe/HW/Latte/Core/LattePM4.h"
+#include "Cafe/HW/Latte/Core/LatteCachedFBO.h"
+#include "config/ActiveSettings.h"
 
 #include "Cafe/OS/libs/coreinit/coreinit_Time.h"
 #include "Cafe/OS/libs/TCL/TCL.h" // TCL currently handles the GPU command ringbuffer
@@ -60,6 +62,11 @@ public:
 
 	void executeDraw(uint32 count, bool isAutoIndex, MPTR physIndices)
 	{
+		// shadow quality: skip depth-only passes (shadow map renders) when shadows are off
+		const ShadowQuality shadowQuality = ActiveSettings::GetShadowQuality();
+		if (shadowQuality == ShadowQuality::Off && LatteMRT::IsDepthOnlyPass())
+			return;
+
 		uint32 baseVertex = LatteGPUState.contextRegister[mmSQ_VTX_BASE_VTX_LOC];
 		uint32 baseInstance = LatteGPUState.contextRegister[mmSQ_VTX_START_INST_LOC];
 		uint32 numInstances = LatteGPUState.contextNew.VGT_DMA_NUM_INSTANCES.get_NUM_INSTANCES();

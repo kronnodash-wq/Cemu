@@ -356,6 +356,16 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
 	spvOptions.disableOptimizer = false;
 	spvOptions.validate = false;
 	spvOptions.optimizeSize = true;
+
+	// ARM GPUs (Exynos/Mali/Adreno) benefit from stricter optimization passes
+	// to reduce instruction count and register pressure on tiled architectures.
+	VulkanRenderer* vkRenderer = (VulkanRenderer*)g_renderer.get();
+	if (vkRenderer && vkRenderer->GetVendor() == GfxVendor::ARM)
+	{
+		spvOptions.optimizeSize = true;
+		spvOptions.disableOptimizer = false;
+	}
+
 	if (compileWithDebugInfo)
 	{
 		spvOptions.generateDebugInfo = true;

@@ -261,4 +261,55 @@ object NativeSettings {
 
     @JvmStatic
     external fun hasCustomNetworkConfiguration(): Boolean
+
+    // ── Render resolution ───────────────────────────────────────────────────
+    object RenderResolution {
+        const val R144P: Int = 0
+        const val R240P: Int = 1
+        const val R360P: Int = 2
+        const val R480P: Int = 3
+        const val R720P: Int = 4
+        const val R1080P: Int = 5
+    }
+
+    @JvmStatic
+    external fun getRenderResolution(): Int
+
+    @JvmStatic
+    external fun setRenderResolution(resolution: Int)
+
+    // ── Shadow quality ──────────────────────────────────────────────────────
+    object ShadowQuality {
+        const val OFF: Int = 0
+        const val REDUCED: Int = 1
+        const val FULL: Int = 2
+    }
+
+    @JvmStatic
+    external fun getShadowQuality(): Int
+
+    @JvmStatic
+    external fun setShadowQuality(quality: Int)
+
+    // ── Draw distance ───────────────────────────────────────────────────────
+    const val DRAW_DISTANCE_MIN: Int = 20
+    const val DRAW_DISTANCE_MAX: Int = 100
+
+    @JvmStatic
+    external fun getDrawDistancePercentage(): Int
+
+    @JvmStatic
+    external fun setDrawDistancePercentage(percentage: Int)
+
+    // ── Graphics API ────────────────────────────────────────────────────────
+    object GraphicsAPI {
+        const val OPENGL: Int = 0
+        const val VULKAN: Int = 1
+    }
+
+    @JvmStatic
+    external fun getGraphicsAPI(): Int
+
+    @JvmStatic
+    external fun setGraphicsAPI(api: Int)
 }
