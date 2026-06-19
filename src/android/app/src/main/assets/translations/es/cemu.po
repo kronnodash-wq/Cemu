@@ -1,0 +1,475 @@
+# Spanish translation for Cemu Android
+# Copyright (C) 2024 Cemu Project
+# This file is distributed under the same license as the Cemu package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cemu\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Language: es\n"
+"Language-Team: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# ── Settings home ────────────────────────────────────────────────────────────
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "General settings"
+msgstr "Ajustes generales"
+
+msgid "Input settings"
+msgstr "Ajustes de entrada"
+
+msgid "Graphics settings"
+msgstr "Ajustes gráficos"
+
+msgid "Audio settings"
+msgstr "Ajustes de audio"
+
+msgid "Overlay settings"
+msgstr "Ajustes de superposición"
+
+msgid "Emulated USB Devices"
+msgstr "Dispositivos USB emulados"
+
+msgid "Account settings"
+msgstr "Ajustes de cuenta"
+
+# ── General settings ─────────────────────────────────────────────────────────
+msgid "Add game path"
+msgstr "Agregar ruta de juegos"
+
+msgid "Add the root directory of your game(s). It will scan all directories in it for games"
+msgstr "Agrega el directorio raíz de tus juegos. Explorará todos los subdirectorios en busca de juegos"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Console language"
+msgstr "Idioma de la consola"
+
+msgid "GamePad position"
+msgstr "Posición del GamePad"
+
+msgid "Above"
+msgstr "Arriba"
+
+msgid "Below"
+msgstr "Abajo"
+
+msgid "Left"
+msgstr "Izquierda"
+
+msgid "Right"
+msgstr "Derecha"
+
+msgid "Japanese"
+msgstr "Japonés"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "French"
+msgstr "Francés"
+
+msgid "German"
+msgstr "Alemán"
+
+msgid "Italian"
+msgstr "Italiano"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "Chinese"
+msgstr "Chino"
+
+msgid "Korean"
+msgstr "Coreano"
+
+msgid "Dutch"
+msgstr "Holandés"
+
+msgid "Portuguese"
+msgstr "Portugués"
+
+msgid "Russian"
+msgstr "Ruso"
+
+msgid "Taiwanese"
+msgstr "Taiwanés"
+
+# ── Graphics settings ────────────────────────────────────────────────────────
+msgid "Graphics settings"
+msgstr "Ajustes gráficos"
+
+msgid "Configuración gráfica"
+msgstr "Configuración gráfica"
+
+msgid "Custom drivers"
+msgstr "Controladores personalizados"
+
+msgid "Controladores personalizados"
+msgstr "Controladores personalizados"
+
+msgid "API gráfica"
+msgstr "API gráfica"
+
+msgid "Vulkan es recomendado para dispositivos Exynos y ARM. OpenGL puede usarse como alternativa"
+msgstr "Vulkan es recomendado para dispositivos Exynos y ARM. OpenGL puede usarse como alternativa"
+
+msgid "Vulkan (recomendado)"
+msgstr "Vulkan (recomendado)"
+
+msgid "OpenGL"
+msgstr "OpenGL"
+
+msgid "Resolución de renderizado"
+msgstr "Resolución de renderizado"
+
+msgid "Controla la resolución interna. Resoluciones más bajas mejoran el rendimiento en dispositivos con pocos recursos"
+msgstr "Controla la resolución interna. Resoluciones más bajas mejoran el rendimiento en dispositivos con pocos recursos"
+
+msgid "144p (muy bajo)"
+msgstr "144p (muy bajo)"
+
+msgid "240p (bajo)"
+msgstr "240p (bajo)"
+
+msgid "360p (medio-bajo)"
+msgstr "360p (medio-bajo)"
+
+msgid "480p (medio)"
+msgstr "480p (medio)"
+
+msgid "720p (nativo)"
+msgstr "720p (nativo)"
+
+msgid "1080p (alto)"
+msgstr "1080p (alto)"
+
+msgid "Calidad de sombras"
+msgstr "Calidad de sombras"
+
+msgid "Desactivar o reducir las sombras puede mejorar significativamente el rendimiento"
+msgstr "Desactivar o reducir las sombras puede mejorar significativamente el rendimiento"
+
+msgid "Desactivadas"
+msgstr "Desactivadas"
+
+msgid "Reducidas"
+msgstr "Reducidas"
+
+msgid "Completas"
+msgstr "Completas"
+
+msgid "Distancia de dibujado"
+msgstr "Distancia de dibujado"
+
+msgid "Compilación asíncrona de shaders"
+msgstr "Compilación asíncrona de shaders"
+
+msgid "Activa la compilación asíncrona de shaders y pipelines. Reduce el tartamudeo a costa de objetos que no se renderizan por un corto tiempo.\nSolo Vulkan"
+msgstr "Activa la compilación asíncrona de shaders y pipelines. Reduce el tartamudeo a costa de objetos que no se renderizan por un corto tiempo.\nSolo Vulkan"
+
+msgid "Async shader compile"
+msgstr "Compilación asíncrona de shaders"
+
+msgid "Enables async shader and pipeline compilation. Reduces stutter at the cost of objects not rendering for a short time.\nVulkan only"
+msgstr "Activa la compilación asíncrona de shaders y pipelines. Reduce el tartamudeo a costa de objetos que no se renderizan por un corto tiempo.\nSolo Vulkan"
+
+msgid "Barreras precisas"
+msgstr "Barreras precisas"
+
+msgid "Desactivar las barreras precisas puede causar parpadeos gráficos pero puede mejorar el rendimiento. Se recomienda mantenerlas activadas"
+msgstr "Desactivar las barreras precisas puede causar parpadeos gráficos pero puede mejorar el rendimiento. Se recomienda mantenerlas activadas"
+
+msgid "Accurate barriers"
+msgstr "Barreras precisas"
+
+msgid "Disabling the accurate barriers option will lead to flickering graphics but may improve performance. It is highly recommended to leave it turned on"
+msgstr "Desactivar las barreras precisas puede causar parpadeos gráficos pero puede mejorar el rendimiento. Se recomienda mantenerlas activadas"
+
+msgid "VSync"
+msgstr "VSync"
+
+msgid "Desactivado"
+msgstr "Desactivado"
+
+msgid "Doble búfer"
+msgstr "Doble búfer"
+
+msgid "Triple búfer"
+msgstr "Triple búfer"
+
+msgid "Off"
+msgstr "Desactivado"
+
+msgid "Double buffering"
+msgstr "Doble búfer"
+
+msgid "Triple buffering"
+msgstr "Triple búfer"
+
+msgid "Escalado en pantalla completa"
+msgstr "Escalado en pantalla completa"
+
+msgid "Fullscreen scaling"
+msgstr "Escalado en pantalla completa"
+
+msgid "Mantener relación de aspecto"
+msgstr "Mantener relación de aspecto"
+
+msgid "Estirar"
+msgstr "Estirar"
+
+msgid "Keep aspect ratio"
+msgstr "Mantener relación de aspecto"
+
+msgid "Stretch"
+msgstr "Estirar"
+
+msgid "Filtro de escalado superior"
+msgstr "Filtro de escalado superior"
+
+msgid "Filtro de escalado inferior"
+msgstr "Filtro de escalado inferior"
+
+msgid "Upscale filter"
+msgstr "Filtro de escalado superior"
+
+msgid "Downscale filter"
+msgstr "Filtro de escalado inferior"
+
+msgid "Bilineal"
+msgstr "Bilineal"
+
+msgid "Bicúbico"
+msgstr "Bicúbico"
+
+msgid "Hermite"
+msgstr "Hermite"
+
+msgid "Vecino más cercano"
+msgstr "Vecino más cercano"
+
+msgid "Bilinear"
+msgstr "Bilineal"
+
+msgid "Bicubic"
+msgstr "Bicúbico"
+
+msgid "Nearest neighbor"
+msgstr "Vecino más cercano"
+
+# ── Audio settings ───────────────────────────────────────────────────────────
+msgid "TV audio"
+msgstr "Audio TV"
+
+msgid "GamePad audio"
+msgstr "Audio GamePad"
+
+msgid "Enabled"
+msgstr "Activado"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Channels"
+msgstr "Canales"
+
+msgid "Mono"
+msgstr "Mono"
+
+msgid "Stereo"
+msgstr "Estéreo"
+
+msgid "Surround"
+msgstr "Surround"
+
+msgid "Volume"
+msgstr "Volumen"
+
+msgid "Latency"
+msgstr "Latencia"
+
+# ── Overlay settings ─────────────────────────────────────────────────────────
+msgid "Position"
+msgstr "Posición"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Top left"
+msgstr "Arriba a la izquierda"
+
+msgid "Top center"
+msgstr "Arriba al centro"
+
+msgid "Top right"
+msgstr "Arriba a la derecha"
+
+msgid "Bottom left"
+msgstr "Abajo a la izquierda"
+
+msgid "Bottom center"
+msgstr "Abajo al centro"
+
+msgid "Bottom right"
+msgstr "Abajo a la derecha"
+
+msgid "Text scale"
+msgstr "Escala de texto"
+
+msgid "Show FPS"
+msgstr "Mostrar FPS"
+
+msgid "Show draw calls"
+msgstr "Mostrar llamadas de dibujo"
+
+msgid "Show CPU usage"
+msgstr "Mostrar uso de CPU"
+
+msgid "Show RAM usage"
+msgstr "Mostrar uso de RAM"
+
+msgid "Show VRAM usage"
+msgstr "Mostrar uso de VRAM"
+
+msgid "Debug"
+msgstr "Depuración"
+
+# ── Notification settings ────────────────────────────────────────────────────
+msgid "Controller profiles"
+msgstr "Perfiles de controlador"
+
+msgid "Shader compiler"
+msgstr "Compilador de shaders"
+
+msgid "Friend list"
+msgstr "Lista de amigos"
+
+# ── Game list ────────────────────────────────────────────────────────────────
+msgid "Games"
+msgstr "Juegos"
+
+msgid "No games found"
+msgstr "No se encontraron juegos"
+
+msgid "Add games"
+msgstr "Agregar juegos"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Last played"
+msgstr "Última vez jugado"
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+# ── Emulation ────────────────────────────────────────────────────────────────
+msgid "Loading"
+msgstr "Cargando"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Resume"
+msgstr "Reanudar"
+
+msgid "Stop emulation"
+msgstr "Detener emulación"
+
+msgid "Save state"
+msgstr "Guardar estado"
+
+msgid "Load state"
+msgstr "Cargar estado"
+
+# ── Account settings ─────────────────────────────────────────────────────────
+msgid "Persistent ID"
+msgstr "ID persistente"
+
+msgid "Network service"
+msgstr "Servicio de red"
+
+msgid "Offline"
+msgstr "Sin conexión"
+
+msgid "Nintendo Network"
+msgstr "Nintendo Network"
+
+msgid "Pretendo"
+msgstr "Pretendo"
+
+msgid "Custom"
+msgstr "Personalizado"
+
+# ── Input settings ───────────────────────────────────────────────────────────
+msgid "Controller"
+msgstr "Controlador"
+
+msgid "Controllers"
+msgstr "Controladores"
+
+msgid "Input overlay"
+msgstr "Superposición de entrada"
+
+msgid "Hotkeys"
+msgstr "Teclas de acceso rápido"
+
+msgid "Device input"
+msgstr "Entrada de dispositivo"
+
+# ── About ────────────────────────────────────────────────────────────────────
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "Authors"
+msgstr "Autores"
+
+msgid "Website"
+msgstr "Sitio web"
+
+# ── Error messages ────────────────────────────────────────────────────────────
+msgid "Error"
+msgstr "Error"
+
+msgid "Warning"
+msgstr "Advertencia"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"

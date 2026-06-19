@@ -25,6 +25,7 @@ enum class GfxVendor
 	Nvidia,
 	Apple,
 	Mesa,
+	ARM,   // Mali / Exynos GPUs
 
 	MAX
 };

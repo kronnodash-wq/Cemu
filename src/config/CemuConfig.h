@@ -112,6 +112,25 @@ enum class PrecompiledShaderOption
 };
 ENABLE_ENUM_ITERATORS(PrecompiledShaderOption, PrecompiledShaderOption::Auto, PrecompiledShaderOption::Disable);
 
+enum class RenderResolution
+{
+	R144p = 0,
+	R240p = 1,
+	R360p = 2,
+	R480p = 3,
+	R720p = 4,
+	R1080p = 5,
+};
+ENABLE_ENUM_ITERATORS(RenderResolution, RenderResolution::R144p, RenderResolution::R1080p);
+
+enum class ShadowQuality
+{
+	Off = 0,
+	Reduced = 1,
+	Full = 2,
+};
+ENABLE_ENUM_ITERATORS(ShadowQuality, ShadowQuality::Off, ShadowQuality::Full);
+
 enum class AccurateShaderMulOption
 {
 	False = 0, // always use standard multiplication
@@ -461,6 +480,11 @@ struct CemuConfig
 	ConfigValue<float> userDisplayGamma { 2.2f }; // 0 = sRGB, >0 gamma
 
 	ConfigValue<bool> vk_accurate_barriers{ true };
+
+	// render quality options
+	ConfigValue<sint32> render_resolution{ static_cast<sint32>(RenderResolution::R720p) };
+	ConfigValue<sint32> shadow_quality{ static_cast<sint32>(ShadowQuality::Full) };
+	ConfigValue<sint32> draw_distance_percentage{ 100 }; // 20–100%
 
 	struct
 	{

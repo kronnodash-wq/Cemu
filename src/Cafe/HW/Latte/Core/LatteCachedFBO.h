@@ -132,6 +132,7 @@ public:
 	static void ApplyCurrentState();
 
 	static bool UpdateCurrentFBO(); // update FBO with info from current GPU state
+	static bool IsDepthOnlyPass(); // true if current FBO has no color attachments (shadow map heuristic)
 
 	// helper functions
 	static void BindColorBufferOnly(LatteTextureView* view);

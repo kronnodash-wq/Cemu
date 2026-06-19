@@ -18,35 +18,35 @@ fun SettingsHomeScreen(
     navigateBack: () -> Unit
 ) {
     ScreenContent(
-        appBarText = tr("Settings"),
+        appBarText = tr("Ajustes"),
         navigateBack = navigateBack,
     ) {
         Button(
-            label = tr("General settings"),
+            label = tr("Ajustes generales"),
             onClick = dropUnlessResumed(block = goToGeneralSettings)
         )
         Button(
-            label = tr("Input settings"),
+            label = tr("Ajustes de entrada"),
             onClick = dropUnlessResumed(block = goToInputSettings)
         )
         Button(
-            label = tr("Graphics settings"),
+            label = tr("Ajustes gráficos"),
             onClick = dropUnlessResumed(block = goToGraphicsSettings)
         )
         Button(
-            label = tr("Audio settings"),
+            label = tr("Ajustes de audio"),
             onClick = dropUnlessResumed(block = goToAudioSettings)
         )
         Button(
-            label = tr("Overlay settings"),
+            label = tr("Ajustes de superposición"),
             onClick = dropUnlessResumed(block = goToOverlaySettings)
         )
         Button(
-            label = tr("Emulated USB Devices"),
+            label = tr("Dispositivos USB emulados"),
             onClick = dropUnlessResumed(block = goToEmulatedUSBDevicesSettings)
         )
         Button(
-            label = tr("Account settings"),
+            label = tr("Ajustes de cuenta"),
             onClick = dropUnlessResumed(block = goToAccountSettings)
         )
     }

@@ -39,6 +39,7 @@ struct
 		sint32 height;
 	}currentGuestViewport;
 	bool renderTargetIsResized;
+	bool isDepthOnlyPass; // true when there are no color attachments (possible shadow pass)
 	// tracking
 	sint32 rtUpdateListCount;
 	LatteTextureView* rtUpdateList[64];
@@ -444,6 +445,7 @@ bool LatteMRT::UpdateCurrentFBO()
 {
 	catchOpenGLError();
 	sLatteRenderTargetState.rtUpdateListCount = 0;
+	sLatteRenderTargetState.isDepthOnlyPass = false;
 	// combine color buffer mask with pixel output mask from pixel shader
 	LatteDecompilerShader* pixelShader = LatteSHRC_GetActivePixelShader();
 	uint8 colorBufferMask = GetActiveColorBufferMask(pixelShader, LatteGPUState.contextNew);
@@ -614,6 +616,10 @@ bool LatteMRT::UpdateCurrentFBO()
 	{
 		SetDepthAndStencilAttachment(nullptr, false);
 	}
+	// detect depth-only passes (potential shadow map render passes)
+	if (colorBufferMask == 0 && depthBufferMask)
+		sLatteRenderTargetState.isDepthOnlyPass = true;
+
 	catchOpenGLError();
 	if (colorBufferMask || depthBufferMask)
 	{
@@ -1023,6 +1029,11 @@ void LatteRenderTarget_GetCurrentVirtualViewportSize(sint32* viewportWidth, sint
 {
 	*viewportWidth = sLatteRenderTargetState.currentGuestViewport.width;
 	*viewportHeight = sLatteRenderTargetState.currentGuestViewport.height;
+}
+
+bool LatteMRT::IsDepthOnlyPass()
+{
+	return sLatteRenderTargetState.isDepthOnlyPass;
 }
 
 void LatteRenderTarget_updateViewport()
